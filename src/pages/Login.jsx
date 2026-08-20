@@ -29,15 +29,31 @@ export default function Login() {
     };
 
     return (
-        <div>
+        <div className="card-container">
             <h2>Login</h2>
-            <form onSubmit={handleLogin}>
-                <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-                <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button type="submit">Login</button>
+            {error && <div className="error-text">{error}</div>}
+            
+            <form onSubmit={handleLogin} className="form-group">
+                <input 
+                    type="text" 
+                    placeholder="Username" 
+                    value={username} 
+                    onChange={(e) => setUsername(e.target.value)} 
+                    required 
+                />
+                <input 
+                    type="password" 
+                    placeholder="Password" 
+                    value={password} 
+                    onChange={(e) => setPassword(e.target.value)} 
+                    required 
+                />
+                <button type="submit" className="primary-btn">Sign In</button>
             </form>
-            {error && <p style={{color: 'red'}}>{error}</p>}
-            <p>Need an account? <Link to="/register">Register here</Link></p>
+            
+            <div className="footer-text">
+                Need an account? <Link to="/register">Register here</Link>
+            </div>
         </div>
     );
 }
